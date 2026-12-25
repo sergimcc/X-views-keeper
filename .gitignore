@@ -1,0 +1,5 @@
+node_modules/
+dist/
+promo/
+.DS_Store
+Thumbs.db
