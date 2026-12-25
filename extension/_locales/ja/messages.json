@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "表示回数を表示"
+  },
+  "color": {
+    "message": "色"
+  },
+  "colorAuto": {
+    "message": "Xと同じ"
+  },
+  "colorOwn": {
+    "message": "色を選ぶ"
+  },
+  "blue": {
+    "message": "青"
+  },
+  "yellow": {
+    "message": "黄"
+  },
+  "pink": {
+    "message": "ピンク"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "orange": {
+    "message": "オレンジ"
+  },
+  "green": {
+    "message": "緑"
+  },
+  "style": {
+    "message": "スタイル"
+  },
+  "styleIconShort": {
+    "message": "アイコンと短い数字"
+  },
+  "styleShort": {
+    "message": "短い数字"
+  },
+  "styleIconExact": {
+    "message": "アイコンと正確な数字"
+  },
+  "styleExact": {
+    "message": "正確な数字"
+  },
+  "position": {
+    "message": "位置"
+  },
+  "positionStart": {
+    "message": "先頭"
+  },
+  "positionLike": {
+    "message": "いいねの後"
+  },
+  "positionEnd": {
+    "message": "末尾"
+  },
+  "extras": {
+    "message": "追加情報"
+  },
+  "rate": {
+    "message": "反応"
+  },
+  "rateHint": {
+    "message": "表示あたりの返信・リポスト・いいね"
+  },
+  "perHour": {
+    "message": "1時間"
+  },
+  "perHourHint": {
+    "message": "1時間あたりの平均表示回数"
+  },
+  "quoted": {
+    "message": "引用"
+  },
+  "quotedHint": {
+    "message": "引用元の表示回数"
+  },
+  "viral": {
+    "message": "バズ"
+  },
+  "viralHint": {
+    "message": "表示回数の多いポストを強調"
+  },
+  "more": {
+    "message": "その他"
+  },
+  "minViews": {
+    "message": "この数未満は非表示"
+  },
+  "highlight": {
+    "message": "バズの基準"
+  },
+  "card": {
+    "message": "ホバーで詳細を表示"
+  },
+  "reload": {
+    "message": "Xを再読み込み"
+  },
+  "noData": {
+    "message": "Xから表示回数が届きません。更新をご確認ください。"
+  },
+  "noMarkup": {
+    "message": "Xの仕様が変わりました。更新をご確認ください。"
+  },
+  "description": {
+    "message": "Xのタイムラインの各ポストに表示回数を戻します。"
+  },
+  "top": {
+    "message": "このタブで急上昇中"
+  },
+  "topEmpty": {
+    "message": "Xをスクロールしてから戻ってください。"
+  },
+  "dimRest": {
+    "message": "バズっていない投稿を薄くする"
+  },
+  "bookmarks": {
+    "message": "ブックマーク数を表示"
+  },
+  "report": {
+    "message": "診断をコピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "hideGrok": {
+    "message": "投稿のGrokを隠す"
+  },
+  "click": {
+    "message": "表示数をクリック"
+  },
+  "clickOpen": {
+    "message": "分析を開く"
+  },
+  "clickCopy": {
+    "message": "データをコピー"
+  },
+  "clickNone": {
+    "message": "何もしない"
+  },
+  "where": {
+    "message": "表示する場所"
+  },
+  "onHome": {
+    "message": "ホーム"
+  },
+  "onProfiles": {
+    "message": "プロフィール"
+  },
+  "onSearch": {
+    "message": "検索"
+  },
+  "onReplies": {
+    "message": "返信"
+  },
+  "export": {
+    "message": "書き出し"
+  },
+  "import": {
+    "message": "読み込み"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "badFile": {
+    "message": "無効なファイル"
+  },
+  "radar": {
+    "message": "レーダー"
+  },
+  "rising": {
+    "message": "急上昇"
+  },
+  "gems": {
+    "message": "発掘"
+  },
+  "gemsHint": {
+    "message": "フォロワー数をはるかに超えて届いた小さなアカウント"
+  },
+  "gemsEmpty": {
+    "message": "まだありません。Xをスクロールしてから戻ってください。"
+  },
+  "followers": {
+    "message": "フォロワー"
+  },
+  "loaded": {
+    "message": "読み込んだ投稿"
+  },
+  "profileEmpty": {
+    "message": "プロフィールをスクロールして5件以上読み込んでください。"
+  },
+  "usual": {
+    "message": "普段の表示数"
+  },
+  "reach": {
+    "message": "表示数/フォロワー"
+  },
+  "bestKind": {
+    "message": "最も伸びる形式"
+  },
+  "bestHour": {
+    "message": "最適な時間帯(現地)"
+  },
+  "video": {
+    "message": "動画"
+  },
+  "photo": {
+    "message": "写真"
+  },
+  "link": {
+    "message": "リンク"
+  },
+  "text": {
+    "message": "テキスト"
+  },
+  "breakout": {
+    "message": "普段を大きく超えた投稿に×を付ける"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "Mostrar views"
+  },
+  "color": {
+    "message": "Cor"
+  },
+  "colorAuto": {
+    "message": "Igual ao X"
+  },
+  "colorOwn": {
+    "message": "Escolha uma cor"
+  },
+  "blue": {
+    "message": "Azul"
+  },
+  "yellow": {
+    "message": "Amarelo"
+  },
+  "pink": {
+    "message": "Rosa"
+  },
+  "purple": {
+    "message": "Roxo"
+  },
+  "orange": {
+    "message": "Laranja"
+  },
+  "green": {
+    "message": "Verde"
+  },
+  "style": {
+    "message": "Estilo"
+  },
+  "styleIconShort": {
+    "message": "Ícone e número curto"
+  },
+  "styleShort": {
+    "message": "Número curto"
+  },
+  "styleIconExact": {
+    "message": "Ícone e número exato"
+  },
+  "styleExact": {
+    "message": "Número exato"
+  },
+  "position": {
+    "message": "Posição"
+  },
+  "positionStart": {
+    "message": "No início"
+  },
+  "positionLike": {
+    "message": "Depois de Curtir"
+  },
+  "positionEnd": {
+    "message": "No fim"
+  },
+  "extras": {
+    "message": "Extras"
+  },
+  "rate": {
+    "message": "Reações"
+  },
+  "rateHint": {
+    "message": "Respostas, reposts e curtidas por view"
+  },
+  "perHour": {
+    "message": "Por hora"
+  },
+  "perHourHint": {
+    "message": "Média de views por hora"
+  },
+  "quoted": {
+    "message": "Citações"
+  },
+  "quotedHint": {
+    "message": "Views do post citado"
+  },
+  "viral": {
+    "message": "Virais"
+  },
+  "viralHint": {
+    "message": "Destacar posts com muitas views"
+  },
+  "more": {
+    "message": "Mais"
+  },
+  "minViews": {
+    "message": "Ocultar abaixo de"
+  },
+  "highlight": {
+    "message": "Viral a partir de"
+  },
+  "card": {
+    "message": "Detalhes ao passar o mouse"
+  },
+  "reload": {
+    "message": "Recarregar o X"
+  },
+  "noData": {
+    "message": "O X não envia as views. Procure uma atualização."
+  },
+  "noMarkup": {
+    "message": "O X mudou. Procure uma atualização."
+  },
+  "description": {
+    "message": "Traz de volta o número de views em cada post da sua timeline do X."
+  },
+  "top": {
+    "message": "O que mais cresce nesta aba"
+  },
+  "topEmpty": {
+    "message": "Role um pouco o X e volte."
+  },
+  "dimRest": {
+    "message": "Esmaecer os que não são virais"
+  },
+  "bookmarks": {
+    "message": "Mostrar itens salvos"
+  },
+  "report": {
+    "message": "Copiar diagnóstico"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "hideGrok": {
+    "message": "Ocultar Grok nos posts"
+  },
+  "click": {
+    "message": "Ao clicar nas views"
+  },
+  "clickOpen": {
+    "message": "Estatísticas"
+  },
+  "clickCopy": {
+    "message": "Copiar dados"
+  },
+  "clickNone": {
+    "message": "Nada"
+  },
+  "where": {
+    "message": "Mostrar views em"
+  },
+  "onHome": {
+    "message": "Início"
+  },
+  "onProfiles": {
+    "message": "Perfis"
+  },
+  "onSearch": {
+    "message": "Busca"
+  },
+  "onReplies": {
+    "message": "Respostas"
+  },
+  "export": {
+    "message": "Exportar"
+  },
+  "import": {
+    "message": "Importar"
+  },
+  "done": {
+    "message": "Pronto"
+  },
+  "badFile": {
+    "message": "Arquivo inválido"
+  },
+  "radar": {
+    "message": "Radar"
+  },
+  "rising": {
+    "message": "Em alta"
+  },
+  "gems": {
+    "message": "Joias"
+  },
+  "gemsHint": {
+    "message": "Contas pequenas que vão muito além dos seguidores"
+  },
+  "gemsEmpty": {
+    "message": "Nada ainda. Role um pouco o X e volte."
+  },
+  "followers": {
+    "message": "seguidores"
+  },
+  "loaded": {
+    "message": "Posts carregados"
+  },
+  "profileEmpty": {
+    "message": "Role o perfil até carregar pelo menos 5 posts."
+  },
+  "usual": {
+    "message": "Views habituais"
+  },
+  "reach": {
+    "message": "Views/seguidores"
+  },
+  "bestKind": {
+    "message": "O que funciona melhor"
+  },
+  "bestHour": {
+    "message": "Melhor hora, a sua"
+  },
+  "video": {
+    "message": "Vídeo"
+  },
+  "photo": {
+    "message": "Foto"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Texto"
+  },
+  "breakout": {
+    "message": "Marcar com × o que supera o habitual"
+  }
+}

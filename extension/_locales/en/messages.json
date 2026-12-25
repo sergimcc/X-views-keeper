@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "Show views"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "colorAuto": {
+    "message": "Same as X"
+  },
+  "colorOwn": {
+    "message": "Pick a color"
+  },
+  "blue": {
+    "message": "Blue"
+  },
+  "yellow": {
+    "message": "Yellow"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "purple": {
+    "message": "Purple"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "green": {
+    "message": "Green"
+  },
+  "style": {
+    "message": "Style"
+  },
+  "styleIconShort": {
+    "message": "Icon and short number"
+  },
+  "styleShort": {
+    "message": "Short number"
+  },
+  "styleIconExact": {
+    "message": "Icon and exact number"
+  },
+  "styleExact": {
+    "message": "Exact number"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "positionStart": {
+    "message": "First"
+  },
+  "positionLike": {
+    "message": "After Like"
+  },
+  "positionEnd": {
+    "message": "Last"
+  },
+  "extras": {
+    "message": "Extras"
+  },
+  "rate": {
+    "message": "Reactions"
+  },
+  "rateHint": {
+    "message": "Replies, reposts and likes per view"
+  },
+  "perHour": {
+    "message": "Per hour"
+  },
+  "perHourHint": {
+    "message": "Average views per hour"
+  },
+  "quoted": {
+    "message": "Quotes"
+  },
+  "quotedHint": {
+    "message": "Views of the quoted post"
+  },
+  "viral": {
+    "message": "Viral"
+  },
+  "viralHint": {
+    "message": "Highlight posts with many views"
+  },
+  "more": {
+    "message": "More"
+  },
+  "minViews": {
+    "message": "Hide below"
+  },
+  "highlight": {
+    "message": "Viral from"
+  },
+  "card": {
+    "message": "Details on hover"
+  },
+  "reload": {
+    "message": "Reload X"
+  },
+  "noData": {
+    "message": "X isn't sending views. Look for an update."
+  },
+  "noMarkup": {
+    "message": "X has changed. Look for an update."
+  },
+  "description": {
+    "message": "Puts the view count back on every post in your X timeline."
+  },
+  "top": {
+    "message": "Growing fastest in this tab"
+  },
+  "topEmpty": {
+    "message": "Scroll through X and come back."
+  },
+  "dimRest": {
+    "message": "Fade posts that aren't viral"
+  },
+  "bookmarks": {
+    "message": "Show bookmarks"
+  },
+  "report": {
+    "message": "Copy report"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "hideGrok": {
+    "message": "Hide Grok on posts"
+  },
+  "click": {
+    "message": "Clicking the views"
+  },
+  "clickOpen": {
+    "message": "Opens analytics"
+  },
+  "clickCopy": {
+    "message": "Copies the data"
+  },
+  "clickNone": {
+    "message": "Does nothing"
+  },
+  "where": {
+    "message": "Show views on"
+  },
+  "onHome": {
+    "message": "Home"
+  },
+  "onProfiles": {
+    "message": "Profiles"
+  },
+  "onSearch": {
+    "message": "Search"
+  },
+  "onReplies": {
+    "message": "Replies"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "badFile": {
+    "message": "Wrong file"
+  },
+  "radar": {
+    "message": "Radar"
+  },
+  "rising": {
+    "message": "Rising"
+  },
+  "gems": {
+    "message": "Gems"
+  },
+  "gemsHint": {
+    "message": "Small accounts reaching far beyond their followers"
+  },
+  "gemsEmpty": {
+    "message": "None yet. Scroll through X and come back."
+  },
+  "followers": {
+    "message": "followers"
+  },
+  "loaded": {
+    "message": "Posts loaded"
+  },
+  "profileEmpty": {
+    "message": "Scroll down the profile to load at least 5 posts."
+  },
+  "usual": {
+    "message": "Usual views"
+  },
+  "reach": {
+    "message": "Views/followers"
+  },
+  "bestKind": {
+    "message": "Works best"
+  },
+  "bestHour": {
+    "message": "Best time, yours"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "photo": {
+    "message": "Photo"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "breakout": {
+    "message": "Mark posts far above usual with ×"
+  }
+}

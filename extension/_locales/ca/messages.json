@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "Mostra les views"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "colorAuto": {
+    "message": "Com X"
+  },
+  "colorOwn": {
+    "message": "Tria un color"
+  },
+  "blue": {
+    "message": "Blau"
+  },
+  "yellow": {
+    "message": "Groc"
+  },
+  "pink": {
+    "message": "Rosa"
+  },
+  "purple": {
+    "message": "Lila"
+  },
+  "orange": {
+    "message": "Taronja"
+  },
+  "green": {
+    "message": "Verd"
+  },
+  "style": {
+    "message": "Estil"
+  },
+  "styleIconShort": {
+    "message": "Icona i número curt"
+  },
+  "styleShort": {
+    "message": "Número curt"
+  },
+  "styleIconExact": {
+    "message": "Icona i número exacte"
+  },
+  "styleExact": {
+    "message": "Número exacte"
+  },
+  "position": {
+    "message": "Posició"
+  },
+  "positionStart": {
+    "message": "Al principi"
+  },
+  "positionLike": {
+    "message": "Després de M’agrada"
+  },
+  "positionEnd": {
+    "message": "Al final"
+  },
+  "extras": {
+    "message": "Extres"
+  },
+  "rate": {
+    "message": "Reaccions"
+  },
+  "rateHint": {
+    "message": "Respostes, reposts i m’agrada per view"
+  },
+  "perHour": {
+    "message": "Per hora"
+  },
+  "perHourHint": {
+    "message": "Mitjana de views per hora"
+  },
+  "quoted": {
+    "message": "Cites"
+  },
+  "quotedHint": {
+    "message": "Views del post citat"
+  },
+  "viral": {
+    "message": "Virals"
+  },
+  "viralHint": {
+    "message": "Ressalta els posts amb moltes views"
+  },
+  "more": {
+    "message": "Més"
+  },
+  "minViews": {
+    "message": "Amaga si en té menys de"
+  },
+  "highlight": {
+    "message": "Viral a partir de"
+  },
+  "card": {
+    "message": "Detalls en passar el ratolí"
+  },
+  "reload": {
+    "message": "Recarrega X"
+  },
+  "noData": {
+    "message": "X no envia les views. Busca una actualització."
+  },
+  "noMarkup": {
+    "message": "X ha canviat. Busca una actualització."
+  },
+  "description": {
+    "message": "Torna a mostrar les views a cada post de la teva timeline d’X."
+  },
+  "top": {
+    "message": "El que més creix en aquesta pestanya"
+  },
+  "topEmpty": {
+    "message": "Baixa una mica per X i torna."
+  },
+  "dimRest": {
+    "message": "Atenuar els que no són virals"
+  },
+  "bookmarks": {
+    "message": "Mostrar desats"
+  },
+  "report": {
+    "message": "Copiar diagnòstic"
+  },
+  "copied": {
+    "message": "Copiat"
+  },
+  "hideGrok": {
+    "message": "Amagar Grok als posts"
+  },
+  "click": {
+    "message": "En prémer les views"
+  },
+  "clickOpen": {
+    "message": "Estadístiques"
+  },
+  "clickCopy": {
+    "message": "Copiar dades"
+  },
+  "clickNone": {
+    "message": "Res"
+  },
+  "where": {
+    "message": "Mostrar views a"
+  },
+  "onHome": {
+    "message": "Inici"
+  },
+  "onProfiles": {
+    "message": "Perfils"
+  },
+  "onSearch": {
+    "message": "Cerca"
+  },
+  "onReplies": {
+    "message": "Respostes"
+  },
+  "export": {
+    "message": "Exportar"
+  },
+  "import": {
+    "message": "Importar"
+  },
+  "done": {
+    "message": "Fet"
+  },
+  "badFile": {
+    "message": "Fitxer no vàlid"
+  },
+  "radar": {
+    "message": "Radar"
+  },
+  "rising": {
+    "message": "Pugen"
+  },
+  "gems": {
+    "message": "Joies"
+  },
+  "gemsHint": {
+    "message": "Comptes petits que arriben molt més enllà dels seus seguidors"
+  },
+  "gemsEmpty": {
+    "message": "Encara no n'hi ha. Baixa una mica per X i torna."
+  },
+  "followers": {
+    "message": "seguidors"
+  },
+  "loaded": {
+    "message": "Posts carregats"
+  },
+  "profileEmpty": {
+    "message": "Baixa pel perfil fins a carregar almenys 5 posts."
+  },
+  "usual": {
+    "message": "Views habituals"
+  },
+  "reach": {
+    "message": "Views/seguidors"
+  },
+  "bestKind": {
+    "message": "El que millor funciona"
+  },
+  "bestHour": {
+    "message": "Millor hora, la teva"
+  },
+  "video": {
+    "message": "Vídeo"
+  },
+  "photo": {
+    "message": "Foto"
+  },
+  "link": {
+    "message": "Enllaç"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "breakout": {
+    "message": "Marcar amb × el que supera l'habitual"
+  }
+}

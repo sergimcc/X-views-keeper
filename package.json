@@ -1,0 +1,19 @@
+{
+  "name": "viewkeeper",
+  "version": "0.10.2",
+  "private": true,
+  "description": "Puts the view count back on every post in your X timeline.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:firefox": "node scripts/build.mjs && node --test test/firefox.mjs",
+    "icons": "node scripts/icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "zip": "node scripts/build.mjs --zip",
+    "test": "node scripts/build.mjs && node --test test/extension.test.mjs test/settings.test.mjs test/colours.test.mjs test/data.test.mjs test/top.test.mjs test/broken.test.mjs test/usability.test.mjs test/control.test.mjs test/radar.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

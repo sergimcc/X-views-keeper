@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "Aufrufe anzeigen"
+  },
+  "color": {
+    "message": "Farbe"
+  },
+  "colorAuto": {
+    "message": "Wie X"
+  },
+  "colorOwn": {
+    "message": "Eigene Farbe"
+  },
+  "blue": {
+    "message": "Blau"
+  },
+  "yellow": {
+    "message": "Gelb"
+  },
+  "pink": {
+    "message": "Pink"
+  },
+  "purple": {
+    "message": "Lila"
+  },
+  "orange": {
+    "message": "Orange"
+  },
+  "green": {
+    "message": "Grün"
+  },
+  "style": {
+    "message": "Stil"
+  },
+  "styleIconShort": {
+    "message": "Symbol und kurze Zahl"
+  },
+  "styleShort": {
+    "message": "Kurze Zahl"
+  },
+  "styleIconExact": {
+    "message": "Symbol und genaue Zahl"
+  },
+  "styleExact": {
+    "message": "Genaue Zahl"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "positionStart": {
+    "message": "Am Anfang"
+  },
+  "positionLike": {
+    "message": "Nach Gefällt mir"
+  },
+  "positionEnd": {
+    "message": "Am Ende"
+  },
+  "extras": {
+    "message": "Extras"
+  },
+  "rate": {
+    "message": "Reaktionen"
+  },
+  "rateHint": {
+    "message": "Antworten, Reposts und Likes pro Aufruf"
+  },
+  "perHour": {
+    "message": "Pro Stunde"
+  },
+  "perHourHint": {
+    "message": "Aufrufe pro Stunde im Schnitt"
+  },
+  "quoted": {
+    "message": "Zitate"
+  },
+  "quotedHint": {
+    "message": "Aufrufe des zitierten Posts"
+  },
+  "viral": {
+    "message": "Viral"
+  },
+  "viralHint": {
+    "message": "Posts mit vielen Aufrufen hervorheben"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "minViews": {
+    "message": "Ausblenden unter"
+  },
+  "highlight": {
+    "message": "Viral ab"
+  },
+  "card": {
+    "message": "Details beim Überfahren"
+  },
+  "reload": {
+    "message": "X neu laden"
+  },
+  "noData": {
+    "message": "X sendet keine Aufrufe. Bitte nach einem Update suchen."
+  },
+  "noMarkup": {
+    "message": "X hat sich geändert. Bitte nach einem Update suchen."
+  },
+  "description": {
+    "message": "Zeigt die Aufrufe wieder an jedem Post in deiner X-Timeline."
+  },
+  "top": {
+    "message": "Wächst in diesem Tab am schnellsten"
+  },
+  "topEmpty": {
+    "message": "Scrolle durch X und komm zurück."
+  },
+  "dimRest": {
+    "message": "Nicht virale Posts abblenden"
+  },
+  "bookmarks": {
+    "message": "Lesezeichen anzeigen"
+  },
+  "report": {
+    "message": "Diagnose kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "hideGrok": {
+    "message": "Grok in Posts ausblenden"
+  },
+  "click": {
+    "message": "Klick auf Views"
+  },
+  "clickOpen": {
+    "message": "Statistik"
+  },
+  "clickCopy": {
+    "message": "Kopieren"
+  },
+  "clickNone": {
+    "message": "Nichts"
+  },
+  "where": {
+    "message": "Views anzeigen auf"
+  },
+  "onHome": {
+    "message": "Start"
+  },
+  "onProfiles": {
+    "message": "Profile"
+  },
+  "onSearch": {
+    "message": "Suche"
+  },
+  "onReplies": {
+    "message": "Antworten"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "badFile": {
+    "message": "Falsche Datei"
+  },
+  "radar": {
+    "message": "Radar"
+  },
+  "rising": {
+    "message": "Im Aufwind"
+  },
+  "gems": {
+    "message": "Perlen"
+  },
+  "gemsHint": {
+    "message": "Kleine Accounts mit Reichweite weit über ihre Follower hinaus"
+  },
+  "gemsEmpty": {
+    "message": "Noch nichts. Scrolle durch X und komm zurück."
+  },
+  "followers": {
+    "message": "Follower"
+  },
+  "loaded": {
+    "message": "Geladene Posts"
+  },
+  "profileEmpty": {
+    "message": "Scrolle im Profil, bis mindestens 5 Posts geladen sind."
+  },
+  "usual": {
+    "message": "Übliche Views"
+  },
+  "reach": {
+    "message": "Views/Follower"
+  },
+  "bestKind": {
+    "message": "Funktioniert am besten"
+  },
+  "bestHour": {
+    "message": "Beste Zeit, deine"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "photo": {
+    "message": "Foto"
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "breakout": {
+    "message": "Posts weit über dem Üblichen mit × markieren"
+  }
+}

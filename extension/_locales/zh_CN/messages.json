@@ -1,0 +1,221 @@
+{
+  "show": {
+    "message": "显示浏览量"
+  },
+  "color": {
+    "message": "颜色"
+  },
+  "colorAuto": {
+    "message": "与 X 相同"
+  },
+  "colorOwn": {
+    "message": "自选颜色"
+  },
+  "blue": {
+    "message": "蓝"
+  },
+  "yellow": {
+    "message": "黄"
+  },
+  "pink": {
+    "message": "粉"
+  },
+  "purple": {
+    "message": "紫"
+  },
+  "orange": {
+    "message": "橙"
+  },
+  "green": {
+    "message": "绿"
+  },
+  "style": {
+    "message": "样式"
+  },
+  "styleIconShort": {
+    "message": "图标和简短数字"
+  },
+  "styleShort": {
+    "message": "简短数字"
+  },
+  "styleIconExact": {
+    "message": "图标和精确数字"
+  },
+  "styleExact": {
+    "message": "精确数字"
+  },
+  "position": {
+    "message": "位置"
+  },
+  "positionStart": {
+    "message": "最前"
+  },
+  "positionLike": {
+    "message": "喜欢之后"
+  },
+  "positionEnd": {
+    "message": "最后"
+  },
+  "extras": {
+    "message": "更多数据"
+  },
+  "rate": {
+    "message": "互动率"
+  },
+  "rateHint": {
+    "message": "每次浏览的回复、转帖和喜欢"
+  },
+  "perHour": {
+    "message": "每小时"
+  },
+  "perHourHint": {
+    "message": "平均每小时浏览量"
+  },
+  "quoted": {
+    "message": "引用"
+  },
+  "quotedHint": {
+    "message": "被引用帖子的浏览量"
+  },
+  "viral": {
+    "message": "爆款"
+  },
+  "viralHint": {
+    "message": "突出显示高浏览量帖子"
+  },
+  "more": {
+    "message": "更多"
+  },
+  "minViews": {
+    "message": "隐藏低于"
+  },
+  "highlight": {
+    "message": "爆款标准"
+  },
+  "card": {
+    "message": "悬停显示详情"
+  },
+  "reload": {
+    "message": "重新加载 X"
+  },
+  "noData": {
+    "message": "X 没有发送浏览量，请查看是否有更新。"
+  },
+  "noMarkup": {
+    "message": "X 已改版，请查看是否有更新。"
+  },
+  "description": {
+    "message": "在 X 时间线的每条帖子上恢复浏览量。"
+  },
+  "top": {
+    "message": "此标签页中增长最快"
+  },
+  "topEmpty": {
+    "message": "先浏览一下 X，再回来查看。"
+  },
+  "dimRest": {
+    "message": "淡化非热门帖子"
+  },
+  "bookmarks": {
+    "message": "显示收藏数"
+  },
+  "report": {
+    "message": "复制诊断信息"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "hideGrok": {
+    "message": "隐藏帖子上的 Grok"
+  },
+  "click": {
+    "message": "点击浏览量时"
+  },
+  "clickOpen": {
+    "message": "打开分析"
+  },
+  "clickCopy": {
+    "message": "复制数据"
+  },
+  "clickNone": {
+    "message": "无操作"
+  },
+  "where": {
+    "message": "显示位置"
+  },
+  "onHome": {
+    "message": "主页"
+  },
+  "onProfiles": {
+    "message": "个人资料"
+  },
+  "onSearch": {
+    "message": "搜索"
+  },
+  "onReplies": {
+    "message": "回复"
+  },
+  "export": {
+    "message": "导出"
+  },
+  "import": {
+    "message": "导入"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "badFile": {
+    "message": "文件无效"
+  },
+  "radar": {
+    "message": "雷达"
+  },
+  "rising": {
+    "message": "上升"
+  },
+  "gems": {
+    "message": "宝藏"
+  },
+  "gemsHint": {
+    "message": "触达远超粉丝数的小账号"
+  },
+  "gemsEmpty": {
+    "message": "暂时没有。先浏览一下 X，再回来查看。"
+  },
+  "followers": {
+    "message": "粉丝"
+  },
+  "loaded": {
+    "message": "已加载帖子"
+  },
+  "profileEmpty": {
+    "message": "向下滚动个人资料，至少加载 5 条帖子。"
+  },
+  "usual": {
+    "message": "平时浏览量"
+  },
+  "reach": {
+    "message": "浏览量/粉丝"
+  },
+  "bestKind": {
+    "message": "效果最好"
+  },
+  "bestHour": {
+    "message": "最佳时段(本地)"
+  },
+  "video": {
+    "message": "视频"
+  },
+  "photo": {
+    "message": "图片"
+  },
+  "link": {
+    "message": "链接"
+  },
+  "text": {
+    "message": "文字"
+  },
+  "breakout": {
+    "message": "用 × 标记远超平时的帖子"
+  }
+}

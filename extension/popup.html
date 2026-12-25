@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ViewKeeper</title>
+  <style>
+    /* X's own colours. popup.js sets data-theme and --accent to match the last X tab. */
+    :root {
+      color-scheme: light;
+      --bg: #fff; --text: #0f1419; --muted: #536471; --line: #eff3f4; --field: #cfd9de; --off: #b9cad3;
+      --accent: rgb(29, 155, 240);
+    }
+    :root[data-theme="dim"] {
+      color-scheme: dark;
+      --bg: #15202b; --text: #f7f9f9; --muted: #8b98a5; --line: #38444d; --field: #425364; --off: #5b7083;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000; --text: #e7e9ea; --muted: #71767b; --line: #2f3336; --field: #333639; --off: #3e4144;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    [hidden] { display: none !important; }
+    body {
+      width: 320px; padding: 16px; background: var(--bg); color: var(--text); scrollbar-width: thin;
+      font: 14px/18px TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+    i, em { font-style: normal; }
+
+    /* Preview and switch */
+    header { display: flex; align-items: center; gap: 12px; }
+    #preview {
+      flex: 1; min-width: 0; height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--line); border-radius: 9999px; white-space: nowrap; overflow: hidden;
+    }
+    #preview > b { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--off); }
+    #views > span { overflow: hidden; text-overflow: ellipsis; }
+    #views { min-width: 0; display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--views, var(--muted)); }
+    #views svg { width: 18px; height: 18px; }
+    #views.hot { color: #ff7a00; font-weight: 700; }
+    #views #views-more svg { width: 11px; height: 11px; margin-right: 2px; vertical-align: -1px; }
+    #preview.full { padding: 0 8px; }
+    #preview.full > b { display: none; }
+    #preview.full #views { gap: 3px; font-size: 12px; }
+    #preview.full #views svg.bars { width: 15px; height: 15px; }
+    #preview.full #views-more { font-size: 10.5px; }
+    #views-more { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+    .switch { position: relative; flex: none; width: 44px; height: 26px; }
+    .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .switch i { position: absolute; inset: 0; border-radius: 13px; background: var(--off); transition: background-color .15s; pointer-events: none; }
+    .switch i::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform .15s;
+    }
+    .switch input:checked + i { background: var(--accent); }
+    .switch input:checked + i::after { transform: translateX(18px); }
+
+    /* The four controls */
+    main { transition: opacity .15s; }
+    body.off main { opacity: .4; }
+    fieldset { border: 0; padding: 0; margin-top: 18px; min-width: 0; }
+    legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+    .choices { display: flex; gap: 8px; }
+    .choices label { position: relative; cursor: pointer; }
+    .choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+    .swatches { justify-content: space-between; gap: 0; }
+    .swatch i { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--c); }
+    .swatch.auto i { background: linear-gradient(135deg, #536471 50%, #8b98a5 50%); }
+    .swatch.own i { background: conic-gradient(#f91880, #ff7a00, #ffd400, #00ba7c, #1d9bf0, #7856ff, #f91880); }
+    .swatch.own.chosen i { background: var(--c); }
+    .swatch input:checked + i, .swatch.chosen i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+
+    .tile { flex: 1; }
+    .tile i {
+      display: flex; align-items: center; justify-content: center; gap: 3px; height: 40px;
+      border: 1px solid var(--field); border-radius: 12px; color: var(--muted); font-size: 12px; white-space: nowrap;
+    }
+    .tile .bars { width: 14px; height: 14px; }
+    .tile:hover i { border-color: var(--muted); }
+    .tile input:checked + i {
+      border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--text);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .mini { gap: 5px !important; }
+    .mini b { width: 5px; height: 5px; border-radius: 50%; background: var(--off); }
+    .tile .mini .bars { width: 17px; height: 17px; }
+    .tile input:checked + .mini .bars { color: var(--accent); }
+    .tall i { height: 58px; flex-direction: column; gap: 4px; line-height: 14px; font-size: 10.5px; }
+    .tall em { display: flex; align-items: center; height: 20px; font-size: 17px; font-weight: 700; }
+    .tall em svg { width: 20px; height: 20px; }
+    .tall input:checked + i em { color: var(--accent); }
+
+    :is(.switch, .choices) input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Everything else, out of the way */
+    details { margin-top: 16px; }
+    summary { display: flex; justify-content: center; align-items: center; gap: 4px; list-style: none; color: var(--muted); font-size: 13px; cursor: pointer; border-radius: 8px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 4px; border: solid currentColor; border-width: 0 1.500px 1.500px 0; transform: rotate(45deg); }
+    details[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+    summary:hover { color: var(--text); }
+    summary:focus-visible { outline: 2px solid var(--accent); }
+    .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+    details .line:first-of-type { margin-top: 8px; }
+    input[type=number] {
+      width: 96px; height: 32px; padding: 0 10px; border: 1px solid var(--field); border-radius: 8px;
+      background: transparent; color: var(--text); font: inherit; text-align: end; appearance: textfield;
+    }
+    input[type=number]::-webkit-inner-spin-button { display: none; }
+    input[type=number]:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    select {
+      max-width: 150px; height: 32px; padding: 0 6px; border: 1px solid var(--field); border-radius: 8px;
+      background: var(--bg); color: var(--text); font: inherit;
+    }
+    select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .where { margin-top: 8px; }
+    .where > span { display: block; margin-bottom: 8px; }
+    .where .choices { gap: 6px; }
+    .where .tile i { height: 32px; font-size: 11px; }
+    #about { padding-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    #about button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+    #about button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #about a { color: var(--accent); text-decoration: none; }
+
+    #top {
+      flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+      border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+    }
+    #top svg { width: 20px; height: 20px; }
+    #top:hover, #top[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    #top:focus-visible, #top-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #top-list { margin-top: 12px; }
+    #top-list h1 { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--muted); margin: 10px 0 2px; }
+    .tabs { display: flex; border-bottom: 1px solid var(--line); }
+    .tabs button {
+      flex: 1; min-width: 0; padding: 0 4px; height: 38px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted);
+      font: inherit; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+    .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    #top-list dl { display: flex; gap: 8px; margin: 12px 0; }
+    #top-list dl div { padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+    #top-list dd { margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; }
+    #top-list dt { font-size: 11px; line-height: 14px; color: var(--muted); }
+    #top-list dl div dt { white-space: normal; }
+    #top-list .bars-chart { margin-bottom: 8px; display: block; width: 100%; height: 56px; color: var(--off); }
+    .bars-chart .high { fill: #00ba7c; }
+    .bars-chart line { stroke: var(--muted); stroke-dasharray: 3 3; }
+    .works { display: flex; justify-content: space-between; min-height: 28px; align-items: center; }
+    #breakout-line { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
+    #top-list a { display: flex; align-items: center; gap: 12px; margin: 0 -8px; padding: 8px; border-radius: 12px; color: inherit; text-decoration: none; }
+    #top-list a:hover { background: color-mix(in srgb, var(--muted) 12%, transparent); }
+    #top-list a div, #top-list dl div { flex: 1; min-width: 0; }
+    #top-list a div *, #top-list dl div * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #top-list a div span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 18px; }
+    #top-list small, #top-list p { font-size: 13px; color: var(--muted); }
+    #top-list strong { color: var(--accent); white-space: nowrap; }
+
+    #reload {
+      width: 100%; height: 40px; margin-top: 12px; border: 0; border-radius: 9999px; background: var(--text); color: var(--bg);
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    #reload:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #warning { margin-top: 12px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, #f4212e 14%, var(--bg)); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="preview" aria-hidden="true">
+      <b data-spot="start"></b><b></b><b data-spot="like"></b>
+      <span id="views"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg><span><span id="views-count"></span><span id="views-more"></span></span></span>
+      <b data-spot="end"></b>
+    </div>
+    <button id="top" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6h7v7h-2V9.400l-6 6-4-4-5.600 5.600L2 15.600l7-7 4 4L17.600 8H14z"/></svg></button>
+    <label class="switch" data-i18n-title="show"><input type="checkbox" id="enabled" role="switch" checked><i></i></label>
+  </header>
+  <p id="warning" role="status" hidden></p>
+  <button id="reload" data-i18n="reload" hidden></button>
+
+  <section id="top-list" hidden>
+    <div class="tabs"></div>
+    <div id="panel"></div>
+    <label class="line" id="breakout-line"><span data-i18n="breakout"></span>
+      <span class="switch"><input type="checkbox" role="switch" data-setting="breakout" checked><i></i></span></label>
+  </section>
+
+  <main>
+    <fieldset>
+      <legend data-i18n="color"></legend>
+      <div class="choices swatches">
+        <label class="swatch auto" data-i18n-title="colorAuto"><input type="radio" name="color" value="auto" data-setting="color" checked><i></i></label>
+        <label class="swatch" data-i18n-title="blue" style="--c: #1d9bf0"><input type="radio" name="color" value="#1d9bf0" data-setting="color"><i></i></label>
+        <label class="swatch" data-i18n-title="yellow" style="--c: #ffd400"><input type="radio" name="color" value="#ffd400" data-setting="color"><i></i></label>
+        <label class="swatch" data-i18n-title="pink" style="--c: #f91880"><input type="radio" name="color" value="#f91880" data-setting="color"><i></i></label>
+        <label class="swatch" data-i18n-title="purple" style="--c: #7856ff"><input type="radio" name="color" value="#7856ff" data-setting="color"><i></i></label>
+        <label class="swatch" data-i18n-title="orange" style="--c: #ff7a00"><input type="radio" name="color" value="#ff7a00" data-setting="color"><i></i></label>
+        <label class="swatch" data-i18n-title="green" style="--c: #00ba7c"><input type="radio" name="color" value="#00ba7c" data-setting="color"><i></i></label>
+        <label class="swatch own" data-i18n-title="colorOwn"><input type="color" id="own" value="#1d9bf0"><i></i></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="style"></legend>
+      <div class="choices">
+        <label class="tile" data-i18n-title="styleIconShort"><input type="radio" name="style" value="icon-short" checked><i><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg><span data-sample="short"></span></i></label>
+        <label class="tile" data-i18n-title="styleShort"><input type="radio" name="style" value="short"><i><span data-sample="short"></span></i></label>
+        <label class="tile" data-i18n-title="styleIconExact"><input type="radio" name="style" value="icon-exact"><i><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg><span data-sample="exact"></span></i></label>
+        <label class="tile" data-i18n-title="styleExact"><input type="radio" name="style" value="exact"><i><span data-sample="exact"></span></i></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="position"></legend>
+      <div class="choices">
+        <label class="tile" data-i18n-title="positionStart"><input type="radio" name="position" value="start" data-setting="position"><i class="mini"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg><b></b><b></b><b></b><b></b><b></b></i></label>
+        <label class="tile" data-i18n-title="positionLike"><input type="radio" name="position" value="like" data-setting="position" checked><i class="mini"><b></b><b></b><b></b><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg><b></b><b></b></i></label>
+        <label class="tile" data-i18n-title="positionEnd"><input type="radio" name="position" value="end" data-setting="position"><i class="mini"><b></b><b></b><b></b><b></b><b></b><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21H4V11h2zm4.66 0h-2V3h2zm4.67 0h-2v-7h2zM20 21h-2V8h2z"/></svg></i></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="extras"></legend>
+      <div class="choices">
+        <label class="tile tall" data-i18n-title="rateHint"><input type="checkbox" data-setting="rate"><i><em>%</em><span data-i18n="rate"></span></i></label>
+        <label class="tile tall" data-i18n-title="perHourHint"><input type="checkbox" data-setting="perHour"><i><em>/h</em><span data-i18n="perHour"></span></i></label>
+        <label class="tile tall" data-i18n-title="quotedHint"><input type="checkbox" data-setting="quoted"><i><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6v6c0 3-1.500 5-4.500 6l-.8-1.700C6.300 15.500 7 14.500 7 13H4V6zm10 0v6c0 3-1.500 5-4.500 6l-.8-1.700c1.600-.8 2.300-1.800 2.300-3.300h-3V6z"/></svg></em><span data-i18n="quoted"></span></i></label>
+        <label class="tile tall" data-i18n-title="viralHint"><input type="checkbox" id="viral"><i><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2 1-4 2.500-5 .5 1.500 1.500 2 2 2C10 8 10 5 12 2z"/></svg></em><span data-i18n="viral"></span></i></label>
+      </div>
+    </fieldset>
+
+    <details>
+      <summary data-i18n="more"></summary>
+      <label class="line"><span data-i18n="minViews"></span><input type="number" min="0" step="1" placeholder="0" data-setting="minViews"></label>
+      <label class="line"><span data-i18n="highlight"></span><input type="number" min="1" step="1" id="viral-from"></label>
+      <label class="line"><span data-i18n="dimRest"></span>
+        <span class="switch"><input type="checkbox" role="switch" id="dim"><i></i></span></label>
+      <label class="line"><span data-i18n="bookmarks"></span>
+        <span class="switch"><input type="checkbox" role="switch" data-setting="bookmarks"><i></i></span></label>
+      <label class="line"><span data-i18n="card"></span>
+        <span class="switch"><input type="checkbox" role="switch" data-setting="card" checked><i></i></span></label>
+      <label class="line"><span data-i18n="hideGrok"></span>
+        <span class="switch"><input type="checkbox" role="switch" data-setting="hideGrok"><i></i></span></label>
+      <label class="line"><span data-i18n="click"></span>
+        <select data-setting="click">
+          <option value="open" data-i18n="clickOpen"></option>
+          <option value="copy" data-i18n="clickCopy"></option>
+          <option value="none" data-i18n="clickNone"></option>
+        </select></label>
+      <div class="where" role="group" aria-labelledby="where">
+        <span id="where" data-i18n="where"></span>
+        <div class="choices">
+          <label class="tile"><input type="checkbox" data-setting="onHome" checked><i><span data-i18n="onHome"></span></i></label>
+          <label class="tile"><input type="checkbox" data-setting="onProfiles" checked><i><span data-i18n="onProfiles"></span></i></label>
+          <label class="tile"><input type="checkbox" data-setting="onSearch" checked><i><span data-i18n="onSearch"></span></i></label>
+          <label class="tile"><input type="checkbox" data-setting="onReplies" checked><i><span data-i18n="onReplies"></span></i></label>
+        </div>
+      </div>
+      <p id="about"><span id="version"></span><button id="export" type="button" data-i18n="export"></button><button id="import" type="button" data-i18n="import"></button><button id="report" type="button" data-i18n="report"></button><a id="home" target="_blank" rel="noopener" hidden>GitHub</a></p>
+    </details>
+  </main>
+
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <template id="bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z"/></svg></template>
+  <script src="popup.js"></script>
+</body>
+</html>
