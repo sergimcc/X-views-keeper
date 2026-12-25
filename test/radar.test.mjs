@@ -136,8 +136,8 @@ check('names each post by how it begins, or by what it is and when, never by its
   await open({
     posts: [plain, reply, photo, nothing, long].map(bare).join(''),
     data: [
-      says(plain, { full_text: 'Me han contratado\n\ncomo AI &amp; Strategist https://t.co/abc https://t.co/pic', entities: { urls: [{ url: 'https://t.co/abc', display_url: 'opereit.ai' }] } }),
-      says(reply, {}, { details: { full_text: '@bob @eve Gracias a los dos', display_text_range: [10, 27] } }),
+      says(plain, { full_text: 'Sunrise at the lake\n\nwith tea &amp; bread https://t.co/abc https://t.co/pic', entities: { urls: [{ url: 'https://t.co/abc', display_url: 'example.com' }] } }),
+      says(reply, {}, { details: { full_text: '@bob @eve Thanks to you both', display_text_range: [10, 28] } }),
       says({ ...photo, media: 'photo' }, { full_text: 'https://t.co/pic' }),
       says(nothing, {}),
       says(long, {}, { note_tweet: { note_tweet_results: { result: { text: '😀'.repeat(300) } } } }),
@@ -145,9 +145,9 @@ check('names each post by how it begins, or by what it is and when, never by its
   });
   const popup = await radar();
   const found = await listed(popup);
-  assert.deepEqual(found[0][0], 'Me han contratado como AI & Strategist opereit.ai');
+  assert.deepEqual(found[0][0], 'Sunrise at the lake with tea & bread example.com');
   assert.match(found[0][1], /^@ana · /);
-  assert.equal(found[1][0], 'Gracias a los dos');
+  assert.equal(found[1][0], 'Thanks to you both');
   assert.match(found[2][0], /^Photo · \w+ \d+, \d+:\d\d/);
   assert.match(found[3][0], /^\w+ \d+, \d+:\d\d/);
   assert.equal(found[4][0], '😀'.repeat(120));
