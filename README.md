@@ -4,6 +4,8 @@
 
 ![An X timeline with the view count on every post, and the details shown on hover](docs/timeline.png)
 
+https://github.com/user-attachments/assets/74bb4c0f-81a2-404b-99ed-9bb8c33b7c07
+
 ## Install
 
 **Chrome, Edge, Brave, Arc or Opera** (version 121 or later)
