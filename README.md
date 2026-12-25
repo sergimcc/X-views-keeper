@@ -15,8 +15,8 @@
 
 **Tampermonkey or Violentmonkey:** [install the userscript](../../raw/main/userscript/viewkeeper.user.js). It has no popup.
 
-> Early version: tested on simulated X pages, not confirmed on the live site yet. If something fails, open the popup,
-> press *More* → *Copy report* and paste it in an [issue](../../issues).
+> Early version, tried on the live X site. X changes often: if something fails, open the popup, press *More* → *Copy report*
+> and paste it in an [issue](../../issues).
 
 ## What you get
 
