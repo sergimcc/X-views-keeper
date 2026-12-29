@@ -162,3 +162,41 @@ check('the number is level with the counts of X, with and without the icon', asy
     }
   }
 });
+
+check('one hover background wraps the icon and the number evenly, and the icon is centred', async () => {
+  // X's newer button draws its own hover background, and its icon can be smaller than the box around it.
+  const head = `<style>[role=group] { display: flex; gap: 40px; padding: 40px } button { all: unset; position: relative; display: flex; align-items: center; font-size: 13px; line-height: 16px }
+    button::before { content: ""; position: absolute; inset: -8px; background: rgb(29 155 240 / .1) }
+    button > div { display: flex; align-items: center } button > div > div, button > span { display: inline-flex }
+    button > div > div:first-child, button > span:first-child { min-height: 20px }
+    svg { width: 18px; height: 18px; box-sizing: border-box; padding: 0 3px 4px 0 }</style>`;
+  await open({ posts: one(), counts: { 100: 12345 }, head });
+  for (const iconless of [false, true]) {
+    await set({ iconless, rate: true });
+    await page.mouse.move(0, 0);
+    await page.locator('[data-vk-views]').hover();
+    const seen = await page.evaluate(() => {
+      const cell = document.querySelector('[data-vk-views]');
+      const number = cell.querySelector('[data-vk-number]');
+      const style = getComputedStyle(cell, '::before');
+      const outer = cell.getBoundingClientRect();
+      const left = outer.left + parseFloat(style.left);
+      const middle = outer.top + parseFloat(style.top) + parseFloat(style.marginTop) + parseFloat(style.height) / 2;
+      const range = document.createRange();
+      range.selectNodeContents(number);
+      const text = range.getBoundingClientRect();
+      const icon = cell.querySelector('svg path').getBoundingClientRect();
+      return {
+        left: Math.min(text.left, cell.querySelector('[data-vk-no-icon]') ? Infinity : icon.left) - left,
+        right: left + parseFloat(style.width) - text.right,
+        text: text.top + text.height / 2 - middle,
+        icon: icon.top + icon.height / 2 - middle,
+        others: [...cell.querySelectorAll('*')].filter((el) => ['::before', '::after'].some((at) => getComputedStyle(el, at).content !== 'none')).length,
+      };
+    });
+    assert.ok(Math.abs(seen.left - seen.right) < 0.5, JSON.stringify(seen));
+    assert.ok(Math.abs(seen.text) < 1, JSON.stringify(seen));
+    if (!iconless) assert.ok(Math.abs(seen.icon) < 0.5, JSON.stringify(seen));
+    assert.equal(seen.others, 0);
+  }
+});

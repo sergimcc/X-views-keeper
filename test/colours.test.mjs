@@ -55,7 +55,7 @@ check("turns X's accent colour on hover, with its round background", async () =>
   await open({ posts: one(), counts: { 100: 10 }, head: style('dark') });
   await cell().hover();
   assert.deepEqual(await colours(), [BLUE, BLUE]);
-  const halo = () => cell().locator('[data-vk-icon]').evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
+  const halo = () => cell().evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
   assert.notEqual(await halo(), 'rgba(0, 0, 0, 0)');
   await page.mouse.move(0, 0);
   assert.deepEqual(await colours(), [THEMES.dark.grey, THEMES.dark.grey]);

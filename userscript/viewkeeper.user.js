@@ -626,8 +626,9 @@
     const svg = cell.querySelector('svg');
     if (svg) {
       svg.removeAttribute('data-icon');
+      svg.removeAttribute('preserveAspectRatio');
       drawIcon(svg);
-      // The box that gets X's round hover background: ours, so it always fits the icon.
+      // Our own box, so the icon stays centred whatever room X gives it.
       const icon = document.createElement('span');
       icon.setAttribute('data-vk-icon', '');
       svg.replaceWith(icon);
@@ -669,14 +670,16 @@
       number.append(more);
     }
     number.setAttribute('data-vk-number', '');
-    // The extra figures need more room than X leaves for a count.
-    number.style.whiteSpace = 'nowrap';
+    // The extra figures need more room than X leaves for a count. "pre" also keeps the space before each dot.
+    number.style.whiteSpace = 'pre';
     if (svg && settings.iconless) {
       // The icon's own box, never the number's, stays without width: its height keeps the number level with X's.
       let icon = svg;
       while (icon.parentElement !== cell && !icon.parentElement.contains(number)) icon = icon.parentElement;
       icon.setAttribute('data-vk-no-icon', '');
     }
+
+    for (const event of ['pointerenter', 'focusin']) cell.addEventListener(event, () => fitPill(cell, number));
 
     const button = cell.matches('button, a') ? cell : cell.querySelector('button, a') || cell;
     const label = labelFor(count);
@@ -693,6 +696,25 @@
       });
     }
     return cell;
+  }
+
+  /** Fits the hover background around the icon and the number. Measured, as X's own boxes differ between its layouts. */
+  function fitPill(cell, number) {
+    const icon = cell.querySelector('[data-vk-icon]:not([data-vk-no-icon], [data-vk-no-icon] *)');
+    const range = document.createRange();
+    range.selectNodeContents(number);
+    const boxes = [range, icon].filter(Boolean).map((el) => el.getBoundingClientRect());
+    const outer = cell.getBoundingClientRect();
+    const left = Math.min(...boxes.map((box) => box.left));
+    const right = Math.max(...boxes.map((box) => box.right));
+    const middle = (Math.min(...boxes.map((box) => box.top)) + Math.max(...boxes.map((box) => box.bottom))) / 2;
+    // The icon already has 3px of air inside its box, so its side gets less.
+    const iconLeft = icon && boxes[1].left === left;
+    const from = left - (iconLeft ? 8 : 11);
+    const to = right + (icon && !iconLeft ? 8 : 11);
+    cell.style.setProperty('--vk-pill-left', from - outer.left + 'px');
+    cell.style.setProperty('--vk-pill-width', to - from + 'px');
+    cell.style.setProperty('--vk-pill-middle', middle - outer.top + 'px');
   }
 
   /** Cells with extra figures, not yet checked for room. */
@@ -1095,7 +1117,7 @@
   const quote = '[' + QUOTE_ATTR + ']';
   sheet.replaceSync(`
     html:not([data-vk-off]) [${REPLACED}] { display: none !important }
-    ${cell} { min-width: max-content; cursor: pointer }
+    ${cell} { min-width: max-content; cursor: pointer; position: relative !important; isolation: isolate }
     ${cell}, ${cell} * {
       color: var(--vk-color) !important; background-color: transparent !important; opacity: 1 !important;
       transform: none !important; text-decoration: none !important;
@@ -1106,9 +1128,14 @@
       display: inline-flex !important; width: 0 !important; min-width: 0 !important; margin-inline: 0 !important;
       padding-inline: 0 !important; overflow: hidden !important; visibility: hidden !important;
     }
-    [data-vk-icon] { position: relative; display: inline-flex }
-    [data-vk-icon]::before {
-      content: ""; position: absolute; inset: -8px; border-radius: 50%; transition: background-color .2s;
+    [data-vk-icon] { display: inline-flex; align-items: center; justify-content: center }
+    [data-vk-icon] > svg { display: block; flex: none; margin: 0 !important; padding: 0 !important; translate: none !important; scale: none !important }
+    /* X's own hover background, copied with its button, would show under ours. */
+    ${cell}::after, ${cell} *::before, ${cell} *::after { content: none !important }
+    ${cell}::before {
+      content: ""; position: absolute; z-index: -1; box-sizing: border-box; height: 34px; border-radius: 17px; pointer-events: none;
+      left: var(--vk-pill-left, 0); width: var(--vk-pill-width, 100%); top: var(--vk-pill-middle, 50%); margin-top: -17px;
+      transition: background-color .2s;
     }
     ${cell}[data-vk-hot], ${cell}[data-vk-hot] :not([data-vk-more]) { color: #ff7a00 !important }
     ${cell}[data-vk-hot] [data-vk-number] { font-weight: 700 !important }
@@ -1119,7 +1146,7 @@
     html:not([data-vk-off]) [${DIM}]:is(:hover, :focus-within) { opacity: 1 }
     ${cell} [data-vk-more] { color: var(--vk-muted) !important; font-weight: 400 !important; white-space: pre !important; margin-inline-start: 3px }
     ${cell}:is(:hover, :focus-within:has(:focus-visible)) * { color: var(--vk-accent) !important }
-    ${cell}:is(:hover, :focus-within:has(:focus-visible)) [data-vk-icon]::before {
+    ${cell}:is(:hover, :focus-within:has(:focus-visible))::before {
       background-color: color-mix(in srgb, var(--vk-accent) 10%, transparent);
     }
     ${quote} {
