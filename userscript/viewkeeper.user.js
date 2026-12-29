@@ -1117,7 +1117,7 @@
     ${cell} [data-vk-more] svg { width: 12px !important; height: 12px !important; margin-inline-end: 2px; vertical-align: -1.5px; display: inline }
     html:not([data-vk-off]) [${DIM}] { opacity: .35; transition: opacity .2s }
     html:not([data-vk-off]) [${DIM}]:is(:hover, :focus-within) { opacity: 1 }
-    ${cell} [data-vk-more] { color: var(--vk-muted) !important; font-weight: 400 !important }
+    ${cell} [data-vk-more] { color: var(--vk-muted) !important; font-weight: 400 !important; white-space: pre !important; margin-inline-start: 3px }
     ${cell}:is(:hover, :focus-within:has(:focus-visible)) * { color: var(--vk-accent) !important }
     ${cell}:is(:hover, :focus-within:has(:focus-visible)) [data-vk-icon]::before {
       background-color: color-mix(in srgb, var(--vk-accent) 10%, transparent);
